@@ -7,7 +7,8 @@ A small Spring Boot demo showing how to rate-limit requests with [Bucket4j](http
 - Requests to `/rates/**` need an `x-api-key` header.
 - The key is looked up in Redis to find the client's plan (seeded on startup): `F-1` = FREE (5 tokens, +2/min), `C-1` = CLASSIC (10 tokens, +2/5s), `P-1` = PREMIUM (100 tokens, +2/s).
 - Each API key gets its own token bucket in Redis. Responses include `x-rate-limit-remaining`, or `429` with `x-rate-limit-retry-after-seconds` when the bucket is empty.
-- `GET /rates/current` is the sample endpoint (returns a random rate); Swagger UI is at `http://localhost:8080/swagger-ui/index.html`.
+- `GET /rates/current` is the sample endpoint (returns a random rate);
+- Swagger UI is at `http://localhost:8080/swagger-ui/index.html`.
 
 ## Run it
 
